@@ -1,5 +1,10 @@
 # Configure CentOS 7
 
+## NTP
+
+    yum -y install ntp
+    systemctl enable ntpd
+    systemctl start ntpd
 ## Configure firewalld
 ### Allow access to Webmin from external networks
 
@@ -31,3 +36,39 @@
 
 ## Install certbot
     yum -y install certbot
+
+## V2Ray
+### Install v2ray
+    cd ~
+    wget https://install.direct/go.sh
+    bash ./go.sh
+Output
+    Installing V2Ray v4.18.0 on x86_64
+    Downloading V2Ray: https://github.com/v2ray/v2ray-core/releases/download/v4.18.0/v2ray-linux-64.zip
+      % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                     Dload  Upload   Total   Spent    Left  Speed
+    100   608    0   608    0     0    540      0 --:--:--  0:00:01 --:--:--   540
+    100 10.5M  100 10.5M    0     0   715k      0  0:00:15  0:00:15 --:--:--  663k
+    Updating software repo
+    Installing unzip
+    Extracting V2Ray package to /tmp/v2ray.
+    Archive:  /tmp/v2ray/v2ray.zip
+      inflating: /tmp/v2ray/config.json
+       creating: /tmp/v2ray/doc/
+      inflating: /tmp/v2ray/doc/readme.md
+      inflating: /tmp/v2ray/geoip.dat
+      inflating: /tmp/v2ray/geosite.dat
+       creating: /tmp/v2ray/systemd/
+      inflating: /tmp/v2ray/systemd/v2ray.service
+       creating: /tmp/v2ray/systemv/
+      inflating: /tmp/v2ray/systemv/v2ray
+      inflating: /tmp/v2ray/v2ctl
+     extracting: /tmp/v2ray/v2ctl.sig
+      inflating: /tmp/v2ray/v2ray
+     extracting: /tmp/v2ray/v2ray.sig
+      inflating: /tmp/v2ray/vpoint_socks_vmess.json
+      inflating: /tmp/v2ray/vpoint_vmess_freedom.json
+    PORT:33535
+    UUID:2ff7c0fc-53f6-443c-aba5-d88be81422e5
+    Created symlink from /etc/systemd/system/multi-user.target.wants/v2ray.service to /etc/systemd/system/v2ray.service.
+    V2Ray v4.18.0 is installed.
