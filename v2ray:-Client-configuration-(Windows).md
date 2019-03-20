@@ -26,3 +26,14 @@ If you are behind sophisticated firewall like Golden Shield aka Great China Fire
 
 ### Unpack v2rayN and v2ray-core to the same folder (Desktop\v2rayN for example)
 Run `v2rayN.exe`
+
+Usually it starts in Chinese language
+
+![v2rayN-Chinese](https://user-images.githubusercontent.com/32481693/54692452-07201f00-4b60-11e9-81c4-052f08d2a266.png)
+
+Change language to English
+
+![v2rayN-Chinese2English](https://user-images.githubusercontent.com/32481693/54692455-07b8b580-4b60-11e9-9016-b13f0af002b8.png)
+
+Restart application
+
