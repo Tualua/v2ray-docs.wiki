@@ -69,7 +69,7 @@
      extracting: /tmp/v2ray/v2ray.sig
       inflating: /tmp/v2ray/vpoint_socks_vmess.json
       inflating: /tmp/v2ray/vpoint_vmess_freedom.json
-    PORT:33535
-    UUID:2ff7c0fc-53f6-443c-aba5-d88be81422e5
+    PORT:xxxxx
+    UUID:xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
     Created symlink from /etc/systemd/system/multi-user.target.wants/v2ray.service to /etc/systemd/system/v2ray.service.
     V2Ray v4.18.0 is installed.
