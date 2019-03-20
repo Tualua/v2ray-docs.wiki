@@ -1,29 +1,71 @@
-# Configure CentOS 7
+# Install v2ray on CentOS 7 with websocket support, TLS and website to disguise your VPN server 
+## Install latest CentOS on your VM
 
-## NTP
+    http://isoredirect.centos.org/centos/7/isos/x86_64/
+
+## *All commands should be executed with the root privileges, if you already setup another user account please issue*
+
+    sudo su
+
+## *before continuing with this guide. You should run this after each login with your user account*
+
+## Install your hypervisor system packages if needed. I will install open-vm-tools because I use vmWare ESXi
+
+    yum -y install open-vm-tools
+
+## Update
+
+    yum -y update
+
+## Install some tools (you can skip this)
+
+    yum -y install mc nano wget
+
+## Install additional repositories
+
+    rpm --import https://www.elrepo.org/RPM-GPG-KEY-elrepo.org
+    yum -y install yum-utils epel-release 
+    yum -y install https://rpms.remirepo.net/enterprise/remi-release-7.rpm
+    yum -y install https://www.elrepo.org/elrepo-release-7.0-3.el7.elrepo.noarch.rpm
+
+## Install NTP for time synchronization
 
     yum -y install ntp
     systemctl enable ntpd
     systemctl start ntpd
+
+## Install kernel 4.4 (you can skip this)
+
+    yum -y --enablerepo=elrepo-kernel install kernel-lt
+
+### Update GRUB configuration
+
+Edit _/etc/default/grub_ and set `GRUB_DEFAULT=0`
+
+     nano /etc/default/grub
+
+Update grub config
+
+    grub2-mkconfig -o /boot/grub2/grub.cfg
+
+Reboot and check kernel version
+
+    $ uname -r
+    4.4.176-1.el7.elrepo.x86_64
+
 ## Configure firewalld
-### Allow access to Webmin from external networks
+### Add your Internet network interface to external zone
 
     firewall-cmd --permanent --zone=external --change-interface=ens160
-    firewall-cmd --permanent --new-service=webmin
-    firewall-cmd --permanent --service=webmin --add-port=10000/tcp
-    firewall-cmd --permanent --zone=external --add-service=webmin
 
 ### Allow access to HTTP and HTTPS ports
 
     firewall-cmd --permanent --zone=external --add-service=http
     firewall-cmd --permanent --zone=external --add-service=https
 
-## Configure additional repositories
-
-    rpm --import https://www.elrepo.org/RPM-GPG-KEY-elrepo.org
-    yum -y install yum-utils epel-release 
-    yum -y install https://rpms.remirepo.net/enterprise/remi-release-7.rpm
-    yum -y install https://www.elrepo.org/elrepo-release-7.0-3.el7.elrepo.noarch.rpm
+### Reload firewalld config
+    
+    firewall-cmd --reload
 
 ## Install Apache
 
@@ -74,7 +116,12 @@
     Created symlink from /etc/systemd/system/multi-user.target.wants/v2ray.service to /etc/systemd/system/v2ray.service.
     V2Ray v4.18.0 is installed.
 
-### Configure v2ray
+### Configure v2ray by editing /etc/v2ray/config.json
+
+    nano /etc/v2ray/config.json
+
+Here is sample working config. Do not forget to generate UUID for user(s)!
+
     # cat /etc/v2ray/config.json
     {
       "log" : {
@@ -121,6 +168,21 @@
       }
     }
 
+### Enable and start v2ray
+
+    systemctl enable v2ray
+    systemctl start v2ray
+
+### Check v2ray status
+
+    # systemctl status v2ray
+    ● v2ray.service - V2Ray Service
+       Loaded: *loaded* (/etc/systemd/system/v2ray.service; enabled; vendor preset: disabled)
+       Active: *active* (running) since Wed 2033-33-33 33:33:33 UTC; 58s ago
+     Main PID: 6327 (v2ray)
+       CGroup: /system.slice/v2ray.service
+               └─6327 /usr/bin/v2ray/v2ray -config /etc/v2ray/config.json
+
 ## Configure Apache
 ### Create directory structure for website
 
@@ -149,37 +211,42 @@ Check syntax
 
     httpd -t
 
-Start and enable httpd
+Enable and start Apache
 
     systemctl enable httpd
     systemctl start httpd
 
-Check website by opening http://host.domain.tld in browser
+Check website by opening http://host.domain.tld in browser. It should show Apache Test Page
 
 ## Configure SSL
+### Request SSL certificate from letsencrypt
 
      certbot --apache -d host.domain.tld
 
 Enter your email, agree with ToS and decide, would you be willing to share your email address with the Electronic Frontier
 Foundation and choose no redirect when certbot asks you to choose whether or not to redirect HTTP traffic to HTTPS
 
-Check renewal procedure
+### Open page https://host.domain.tld and check certificate
+
+### Setup renewal procedure
+
+#### Check if everything is ok
     
     certbot renew --dry-run
 
-If everything is OK create cron job
+#### Create cron job
 
     crontab -e
 
-Add following
+Add following line
 
     30 2 * * * /usr/bin/certbot renew >> /var/log/letsencrypt/le-renew.log
 
 Save and exit (it is vim, so press ESC, input :wq and press ENTER)
 
-Check your website - https://host.domain.tld
+### Configure Apache
 
-Edit host.domain.tld-le-ssl.conf
+#### Edit host.domain.tld-le-ssl.conf
 
     nano /etc/httpd/conf.d/host.domain.tld-le-ssl.conf
 
@@ -210,22 +277,26 @@ Make it look like this. Change domain name, port number, log and certificate fil
     </VirtualHost>
     </IfModule>
 
-Edit options-ssl-apache.conf
+#### Edit options-ssl-apache.conf
 
     nano /etc/letsencrypt/options-ssl-apache.conf
 
 Change to following
 
+    #Disable old SSL protocols and enable TLS1.2 (1.3 is not supported by v2ray)
     SSLProtocol             -All +TLSv1.2
+    #Enable only strong ciphers
     SSLCipherSuite          HIGH:!aNULL:!MD5
 
-Test config syntax and restart httpd
+#### Check config syntax and restart httpd
 
     httpd -t
     systemctl restart httpd
 
-Configure seLinux to allow httpd scripts and modules to connect to the network
+#### Check again - browse to https://host.domain.tld - it shoud open without any issues
+
+### Configure seLinux to allow httpd scripts and modules to connect to the network (need this for websocket)
 
     setsebool -P httpd_can_network_connect 1
 
-Et voilà - it works!
+Et voilà - it works! Proceed to client configuration
