@@ -299,4 +299,9 @@ Change to following
 
     setsebool -P httpd_can_network_connect 1
 
+
+### TO-DO
+
+Lightweight CMS installation (grav) to better disguise your server as a website
+
 Et voilà - it works! Proceed to client configuration
