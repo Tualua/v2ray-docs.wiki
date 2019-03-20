@@ -42,7 +42,8 @@
     cd ~
     wget https://install.direct/go.sh
     bash ./go.sh
-Output
+#### Output
+
     Installing V2Ray v4.18.0 on x86_64
     Downloading V2Ray: https://github.com/v2ray/v2ray-core/releases/download/v4.18.0/v2ray-linux-64.zip
       % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
