@@ -223,3 +223,9 @@ Test config syntax and restart httpd
 
     httpd -t
     systemctl restart httpd
+
+Configure seLinux to allow httpd scripts and modules to connect to the network
+
+    setsebool -P httpd_can_network_connect 1
+
+Et voilà - it works!
