@@ -35,7 +35,7 @@
     yum -y --enablerepo=remi-php73 install php
 
 ## Install certbot
-    yum -y install certbot
+    yum -y install certbot python2-certbot-apache
 
 ## V2Ray
 ### Install v2ray
@@ -144,3 +144,75 @@ Edit file
         ErrorLog /var/log/httpd/host.domain.tld-error.log
         CustomLog /var/log/httpd/host.domain.tld-access.log combined
     </VirtualHost>
+
+Check syntax
+
+    httpd -t
+
+Start and enable httpd
+
+    systemctl enable httpd
+    systemctl start httpd
+
+Check website by opening http://host.domain.tld in browser
+
+## Configure SSL
+
+     certbot --apache -d host.domain.tld
+
+Enter your email, agree with ToS and decide, would you be willing to share your email address with the Electronic Frontier
+Foundation and choose no redirect when certbot asks you to choose whether or not to redirect HTTP traffic to HTTPS
+
+Check renewal procedure
+    
+    certbot renew --dry-run
+
+If everything is OK create cron job
+
+    crontab -e
+
+Add following
+
+    30 2 * * * /usr/bin/certbot renew >> /var/log/letsencrypt/le-renew.log
+
+Save and exit (it is vim, so press ESC, input :wq and press ENTER)
+
+Check your website - https://host.domain.tld
+
+Edit host.domain.tld-le-ssl.conf
+
+    nano /etc/httpd/conf.d/host.domain.tld-le-ssl.conf
+
+Make it look like this. Change domain name, port number, log and certificate files path according to your requirements
+    <IfModule mod_ssl.c>
+    <VirtualHost *:443>
+        ServerName host.domain.tld
+        ServerAdmin admin@host.domain.tld
+        ErrorLog /var/log/httpd/v2ray_host.domain.tld-error.log
+        CustomLog /var/log/httpd/v2ray_host.domain.tld-access.log combined
+        Include /etc/letsencrypt/options-ssl-apache.conf
+
+        RewriteEngine On
+        RewriteCond %{HTTP:Upgrade} =websocket [NC]
+        RewriteRule /(.*)           ws://localhost:35730/$1 [P,L]
+        RewriteCond %{HTTP:Upgrade} !=websocket [NC]
+        RewriteRule /(.*)           http://localhost:80/$1 [P,L]
+
+        SSLProxyEngine On
+        Proxypass /ray http://127.0.0.1:35730
+        ProxyPassReverse /ray http://127.0.0.1:35730
+
+        SSLCertificateFile /etc/letsencrypt/live/host.domain.tld/cert.pem
+        SSLCertificateKeyFile /etc/letsencrypt/live/host.domain.tld/privkey.pem
+        SSLCertificateChainFile /etc/letsencrypt/live/host.domain.tld/chain.pem
+
+    </VirtualHost>
+    </IfModule>
+
+Edit options-ssl-apache.conf
+
+    nano /etc/letsencrypt/options-ssl-apache.conf
+
+Change to following
+    SSLProtocol             -All +TLSv1.2
+    SSLCipherSuite          HIGH:!aNULL:!MD5
