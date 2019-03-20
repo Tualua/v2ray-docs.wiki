@@ -7,6 +7,7 @@
     firewall-cmd --permanent --new-service=webmin
     firewall-cmd --permanent --service=webmin --add-port=10000/tcp
     firewall-cmd --permanent --zone=external --add-service=webmin
+
 ### Allow access to HTTP and HTTPS ports
 
     firewall-cmd --permanent --zone=external --add-service=http
@@ -14,12 +15,13 @@
 
 ## Configure additional repositories
 
-rpm --import https://www.elrepo.org/RPM-GPG-KEY-elrepo.org
-yum -y install yum-utils epel-release 
-yum -y install https://rpms.remirepo.net/enterprise/remi-release-7.rpm
-yum -y install https://www.elrepo.org/elrepo-release-7.0-3.el7.elrepo.noarch.rpm
+    rpm --import https://www.elrepo.org/RPM-GPG-KEY-elrepo.org
+    yum -y install yum-utils epel-release 
+    yum -y install https://rpms.remirepo.net/enterprise/remi-release-7.rpm
+    yum -y install https://www.elrepo.org/elrepo-release-7.0-3.el7.elrepo.noarch.rpm
 
 ## Install Apache
+
     yum -y install httpd
 
 ## Install PHP 7.3
