@@ -214,5 +214,11 @@ Edit options-ssl-apache.conf
     nano /etc/letsencrypt/options-ssl-apache.conf
 
 Change to following
+
     SSLProtocol             -All +TLSv1.2
     SSLCipherSuite          HIGH:!aNULL:!MD5
+
+Test config syntax and restart httpd
+
+    httpd -t
+    systemctl restart httpd
