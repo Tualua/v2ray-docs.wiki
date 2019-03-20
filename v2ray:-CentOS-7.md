@@ -184,6 +184,7 @@ Edit host.domain.tld-le-ssl.conf
     nano /etc/httpd/conf.d/host.domain.tld-le-ssl.conf
 
 Make it look like this. Change domain name, port number, log and certificate files path according to your requirements
+
     <IfModule mod_ssl.c>
     <VirtualHost *:443>
         ServerName host.domain.tld
