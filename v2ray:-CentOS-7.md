@@ -120,3 +120,27 @@
         ]
       }
     }
+
+## Configure Apache
+### Create directory structure for website
+
+    mkdir -p /var/www/host.domain.tld/public_html
+    chown -R apache:apache /var/www/
+
+### Create virtual host
+
+     nano /etc/httpd/conf.d/host.domain.tld.conf
+
+Edit file
+
+    <VirtualHost *:80>
+        ServerName host.domain.tld
+        ServerAdmin admin@host.domain.tld
+        DocumentRoot /var/www/host.domain.tld/public_html
+        <Directory /var/www/host.domain.tld/public_html>
+            Options -Indexes +FollowSymLinks
+            AllowOverride All
+        </Directory>
+        ErrorLog /var/log/httpd/host.domain.tld-error.log
+        CustomLog /var/log/httpd/host.domain.tld-access.log combined
+    </VirtualHost>
