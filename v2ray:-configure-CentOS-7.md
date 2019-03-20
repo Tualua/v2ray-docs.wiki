@@ -73,3 +73,50 @@
     UUID:xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
     Created symlink from /etc/systemd/system/multi-user.target.wants/v2ray.service to /etc/systemd/system/v2ray.service.
     V2Ray v4.18.0 is installed.
+
+### Configure v2ray
+    # cat /etc/v2ray/config.json
+    {
+      "log" : {
+          "access": "/var/log/v2ray/access.log",
+          "error": "/var/log/v2ray/error.log",
+          "loglevel": "warning"
+      },
+      "inbounds": [{
+        "port": 35730,
+        "listen": "127.0.0.1",
+        "protocol": "vmess",
+        "settings": {
+          "clients": [
+            { #User UUID - use https://www.uuidgenerator.net/ to create
+              "id": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+              "level": 1,
+              "alterId": 64
+            }      
+          ]
+        },
+        "streamSettings": {
+            "network": "ws",
+            "wsSettings": {
+            "path": "/ray"
+            }
+          }
+      }],
+      "outbounds": [{
+        "protocol": "freedom",
+        "settings": {}
+      },{
+        "protocol": "blackhole",
+        "settings": {},
+        "tag": "blocked"
+      }],
+      "routing": {
+        "rules": [
+          {
+            "type": "field",
+            "ip": ["geoip:private"],
+            "outboundTag": "direct"
+          }
+        ]
+      }
+    }
