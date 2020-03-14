@@ -8,23 +8,18 @@ kmod-nf-conntrack-netlink_4.14.151-1_mipsel_24kc.ipk
 libmnl_1.0.4-1_mipsel_24kc.ipk
 libnetfilter-conntrack_2017-07-25-e8704326-1_mipsel_24kc.ipk
 
-opkg install dnsmasq-full --download-only 
-opkg remove dnsmasq odhcpd-ipv6only 
-opkg install dnsmasq-full --cache . 
-rm /etc/config/dhcp
-mv /etc/config/dhcp-opkg /etc/config/dhcp
-rm *.ipk
+    opkg install dnsmasq-full --download-only 
+    opkg remove dnsmasq odhcpd-ipv6only 
+    opkg install dnsmasq-full --cache . 
+    rm /etc/config/dhcp
+    mv /etc/config/dhcp-opkg /etc/config/dhcp
+    rm *.ipk
 
 v2ray-core:
 
-ca-bundle
+    opkg insnatll ca-bundle ca-certificates
 
 luci-app-v2ray:
-opkg install ip-tiny
-opkg install libipset
-opkg install ipset
-opkg install kmod-ipt-tproxy
-opkg install iptables-mod-tproxy
-opkg install resolveip
+    opkg install ip-tiny libipset ipsetkmod-ipt-tproxy iptables-mod-tproxy resolveip
 
 uci: Parse error (section of different type overwrites prior section with same name) at line 128, byte 50
