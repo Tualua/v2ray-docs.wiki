@@ -20,6 +20,7 @@ v2ray-core:
     opkg insnatll ca-bundle ca-certificates
 
 luci-app-v2ray:
+
     opkg install ip-tiny libipset ipsetkmod-ipt-tproxy iptables-mod-tproxy resolveip
 
 uci: Parse error (section of different type overwrites prior section with same name) at line 128, byte 50
