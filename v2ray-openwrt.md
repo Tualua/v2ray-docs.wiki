@@ -17,7 +17,7 @@ libnetfilter-conntrack_2017-07-25-e8704326-1_mipsel_24kc.ipk
 
 v2ray-core:
 
-    opkg insnatll ca-bundle ca-certificates
+    opkg install ca-bundle ca-certificates
 
 luci-app-v2ray:
 
