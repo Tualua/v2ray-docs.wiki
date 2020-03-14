@@ -21,7 +21,7 @@ v2ray-core:
 
 luci-app-v2ray:
 
-    opkg install ip-tiny libipset ipsetkmod-ipt-tproxy iptables-mod-tproxy resolveip
+    opkg install ip-tiny libipset ipsetkmod-ipt-tproxy iptables-mod-tproxy resolveip libustream-openssl
     wget -O kuoruan-public.key http://openwrt.kuoruan.net/packages/public.key
     opkg-key add kuoruan-public.key
     echo "src/gz kuoruan_universal https://openwrt.kuoruan.net/packages/releases/all" \
